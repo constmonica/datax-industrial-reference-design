@@ -7,7 +7,7 @@
 # CODEOWNERS file format: <pattern> <GitHub username(s)>
 
 # Specify owners for all files
-# *       @default-owner
+* @Monica-Constandachi_adi
 
 # Specify owners for specific directories or files
 # /docs/  @developer-hub-team
