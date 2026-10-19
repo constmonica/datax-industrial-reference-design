@@ -1,72 +1,46 @@
 # COMMUNICATION.md
 
----
-
-Put an individual COMMUNICATION.md file tailored to the project in each repo. If project repo ownership is transferred to a different team in the future, they need to be able to access and edit documentation related to the project. This includes documentation that outlines the communication processes that users should use to contact the team.
-
-**Delete top paragraph when this section is filled out.**
-
 ## Team Communication
 
-Team Slack channel:
+Team Slack channel: TBD
 
-Special Slack Channels: (topic specific and accessible to anyone who would be an external contributor)
+Special Slack Channels: TBD
 
-Team Email:
+Team Email: TBD
+
+Until those are set up, use the
+[issue tracker](https://github.com/Monica-Constandachi_adi/datax-industrial-reference-design/issues)
+or contact the maintainer directly (see *Roles and Responsibilities*).
 
 ## How to Contact Us
 
-The following types of actions can be moved to the appropriate section and more added.
-
-| Action                          | (General team contact)   |
-| ------------------------------- | ------------------------ |
-| Contact Method                  | (email or slack channel) |
-| Bug report                      |                          |
-| Feature request                 |                          |
-| Contribution process questions  |                          |
-| Merge Requests after submission |                          |
-| Add more here…                  |                          |
+| Action                          | Contact method |
+| ------------------------------- | -------------- |
+| Bug report                      | [Issue tracker](https://github.com/Monica-Constandachi_adi/datax-industrial-reference-design/issues) — see [CONTRIBUTING.md](CONTRIBUTING.md#bug-reports) for what to include |
+| Feature request                 | [Issue tracker](https://github.com/Monica-Constandachi_adi/datax-industrial-reference-design/issues) |
+| Contribution process questions  | Issue tracker, or the maintainer |
+| Pull requests after submission  | Comment on the pull request |
 
 | Special Situations: | Direct point of contact (Role) |
 | ------------------- | ------------------------------ |
-| Status updates      |                                |
-| other               |                                |
-| other               |                                |
-| Add more here...    |                                |
+| Status updates      | Maintainer                     |
 
 ## Roles and Responsibilities
 
-Managers or roles and specific situations they should be contacted for outside the team channel.
-
-(this is set up this way so that the document can easily be changed if there are new members on the team)
-
-| Role | Name | Preferred contact method |
-| ---- | ---- | ------------------------ |
-|      |      |                          |
-|      |      |                          |
-|      |      |                          |
+| Role       | Name                | Preferred contact method                                   |
+| ---------- | ------------------- | ---------------------------------------------------------- |
+| Maintainer | Monica Constandachi | monica.constandachi@analog.com, @Monica-Constandachi_adi   |
 
 ## Outbound Communication
 
-| Scenarios                                                                      | When users will receive communication | Stakeholders who will receive | Action - how to receive these communications |
-| ------------------------------------------------------------------------------ | ------------------------------------- | ----------------------------- | -------------------------------------------- |
-| Breaking changes (for e.g. any changes to our API or messaging contracts)      |                                       |                               |                                              |
-| Extended/planned outages (service downtime for maintenance related activities) |                                       |                               |                                              |
-| Unexpected Outages                                                             |                                       |                               |                                              |
-| Traffic specific changes (e.g. team to team, etc.)                             |                                       |                               |                                              |
-| New Feature rollout                                                            |                                       |                               |                                              |
-| As per product guidelines                                                      |                                       |                               |                                              |
-| Month end and company wide code freeze                                         |                                       |                               |                                              |
-| Internal team and any other teams who contribute to team project repos         |                                       |                               |                                              |
-| Add more…                                                                      |                                       |                               |                                              |
+| Scenarios                                                       | When users will receive communication | Stakeholders who will receive | Action - how to receive these communications |
+| --------------------------------------------------------------- | ------------------------------------- | ----------------------------- | -------------------------------------------- |
+| Breaking changes (e.g. to the TCP command protocol or the config file format) | TBD | TBD | Watch this repository's releases |
+| New feature rollout                                             | TBD                                   | TBD                           | Watch this repository's releases             |
 
 ## Documentation Contacts
 
-Tell how to find the owner, responsible party, or group people should contact if they have questions about documentation in the repo.
-
-Describe this communication process.
-
-For example:
-
-- If you have questions on a specific piece of documentation, you can find the team member responsible for the information by looking here:
-- You can contact the responsible party by sending a message in the xyz channel, send them a direct message in chat, email, etc. The individual who last certified the documentation is the responsible party.
+- User and bring-up documentation is in [README.md](README.md); the
+  contribution process is in [CONTRIBUTING.md](CONTRIBUTING.md).
+- For questions on a specific piece of documentation, open an issue or contact
+  the code owners listed in [CODEOWNERS](CODEOWNERS).
