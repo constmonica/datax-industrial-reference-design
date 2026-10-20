@@ -1,0 +1,56 @@
+# Black Duck policy scan for compliance collateral.
+#
+# Runs on merges to main and on release tags only -- not on open pull
+# requests or short-lived branches. The scan runs post-build, against a
+# virtualenv with requirements.txt installed, so the pip detector sees the
+# third-party packages exactly as the control panel installs them.
+
+name: Policy scan
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*', '[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  # Required permission for Cloudsmith authentication.
+  id-token: write
+
+jobs:
+  perform-scan:
+    name: Scan sources for policy compliance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install runtime dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -r requirements.txt
+
+      - name: Run policy compliance scan
+        uses: adi-innersource/shared-actions/policy-scan@policy-scan-v4
+        env:
+          BLACKDUCK_AUTH_TOKEN: ${{ secrets.BLACKDUCK_AUTH_TOKEN }}
+          CLOUDSMITH_OSPO_USER: ${{ secrets.CLOUDSMITH_OSPO_USER }}
+        with:
+          # No catalog-info.yaml in the repo yet, so name and version are
+          # passed explicitly and must match the Hub catalog entry. Bump the
+          # version here when a new component version is registered.
+          component-name: DataX Industrial Reference Design GUI
+          component-version: v1.0
+          blackduck-options: |
+            --detect.python.path=.venv/bin/python
+          exclude-paths: |
+            .venv
+          # Fail the workflow on licensing policy violations.
+          build: release
