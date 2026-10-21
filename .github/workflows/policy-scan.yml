@@ -1,4 +1,10 @@
-# Black Duck policy scan for compliance collateral.
+# Black Duck policy scan and OSPO release collateral.
+#
+# Two jobs: perform-scan populates the Black Duck data for the component,
+# then perform-collateral generates the OSPO documents from that data and
+# uploads them to the prod S3 bucket. The collateral action reads what the
+# scan populates, so it is sequenced behind the scan job and never runs
+# against a failed scan.
 #
 # Runs on merges to main and on release tags only -- not on open pull
 # requests or short-lived branches. The scan runs post-build, against a
@@ -15,7 +21,7 @@ on:
 
 permissions:
   contents: read
-  # Required permission for Cloudsmith authentication.
+  # Required permission for Cloudsmith and AWS authentication.
   id-token: write
 
 jobs:
@@ -46,7 +52,7 @@ jobs:
           # No catalog-info.yaml in the repo yet, so name and version are
           # passed explicitly and must match the Hub catalog entry. Bump the
           # version here when a new component version is registered.
-          component-name: DataX Industrial Reference Design GUI
+          component-name: datax-industrial-reference-design-gui
           component-version: v1.0
           blackduck-options: |
             --detect.python.path=.venv/bin/python
@@ -54,3 +60,39 @@ jobs:
             .venv
           # Fail the workflow on licensing policy violations.
           build: release
+
+  perform-collateral:
+    name: Collateral generation for policy compliance
+    needs: perform-scan
+    # The collateral action runs in Docker; ubuntu-latest provides it. Switch
+    # to a Docker-capable self-hosted runner if this moves off GitHub-hosted.
+    runs-on: ubuntu-latest
+    # Release-only: regenerating on every main merge would keep overwriting
+    # the same component version's documents in the prod bucket. Dispatching
+    # the workflow against a tag ref satisfies this too. Drop this line to
+    # generate collateral on main merges as well.
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      # Each job gets a clean runner, so the sources are checked out again --
+      # needed once a catalog-info.yaml or additional-files come into play.
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Run policy collateral generation
+        uses: adi-innersource/shared-actions/policy-collateral@policy-collateral-v2
+        env:
+          BLACKDUCK_AUTH_TOKEN: ${{ secrets.BLACKDUCK_AUTH_TOKEN }}
+          CLOUDSMITH_OSPO_USER: ${{ secrets.CLOUDSMITH_OSPO_USER }}
+          AWS_REGION: ${{ secrets.PROD_LICENSE_AWS_REGION }}
+          AWS_S3_BUCKET: ${{ secrets.PROD_LICENSE_AWS_BUCKET_NAME }}
+          AWS_DEPLOY_ROLE: ${{ secrets.PROD_AWS_DEPLOY_ROLE }}
+        with:
+          # Must stay in step with the scan job above and match the Hub
+          # catalog entry.
+          component-name: datax-industrial-reference-design-gui
+          component-version: v1.0
+          # Extra files to ship alongside the generated documents, one path
+          # per line. Nothing is bundled yet -- add whatever OSPO wants for
+          # this component (a LICENSE file, for instance, once one exists).
+          # additional-files: |
+          #   README.md
