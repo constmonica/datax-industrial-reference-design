@@ -58,6 +58,8 @@ jobs:
             --detect.python.path=.venv/bin/python
           exclude-paths: |
             .venv
+          # Match source snippets against the Black Duck KB as well.
+          snippet-matching: 'true'
           # Fail the workflow on licensing policy violations.
           build: release
 
